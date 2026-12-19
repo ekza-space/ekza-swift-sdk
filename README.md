@@ -18,11 +18,11 @@ In Xcode, choose **File → Add Package Dependencies** and paste the repository 
 https://github.com/ekza-space/ekza-swift-sdk.git
 ```
 
-Select **Exact Version** and enter `0.1.0`. Add the products you need to your app target. For a Swift package, add the following entries to your existing `Package.swift`.
+Select **Exact Version** and enter `0.2.0`. Add the products you need to your app target. For a Swift package, add the following entries to your existing `Package.swift`.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ekza-space/ekza-swift-sdk.git", exact: "0.1.0")
+    .package(url: "https://github.com/ekza-space/ekza-swift-sdk.git", exact: "0.2.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -37,13 +37,14 @@ Replace `MyApp` with your target name. Set the package platform to `.iOS(.v17)` 
 
 ## Run the sample on a Mac
 
-The [Quickstart](Examples/Quickstart/Sources/Quickstart/Quickstart.swift) executable uses all three public modules. The first run uses a synthetic pose and local geometry. The second imports the included Orbit room and downloads a public model to memory.
+The [Quickstart](Examples/Quickstart/Sources/Quickstart/Quickstart.swift) executable uses all three public modules. The first run uses a synthetic pose and local geometry. The second imports the included Orbit room. The third fetches Orbit, a public avatar and its preview over HTTPS.
 
 ```sh
 git clone https://github.com/ekza-space/ekza-swift-sdk.git
 cd ekza-swift-sdk
 swift run --package-path Examples/Quickstart Quickstart
-swift run --package-path Examples/Quickstart Quickstart --room Examples/Orbit.json --download
+swift run --package-path Examples/Quickstart Quickstart --room Examples/Orbit.json
+swift run --package-path Examples/Quickstart Quickstart --orbit --download
 ```
 
 The sample maps an arm with a 0.6 m offset onto a rig with a 0.2 m offset. Expect `Authored arm length: 0.2 m`. The Orbit file produces nine parts including the floor.
@@ -109,6 +110,10 @@ func addForest(to anchor: AnchorEntity) throws {
 
 Other options are `.city`, `.loft` and `.green`. Green supplies a background color only. Read `set.sky` as sRGB `0xRRGGBB` and configure your own background. On iOS, `sceneKitNode()` builds a SceneKit node from the same geometry.
 
+To download the example set, call `let room = try await EkzaRoomLocation.orbit(cacheDirectory: cache)` with a writable directory URL. The SDK fetches [Orbit.json](Examples/Orbit.json) from GitHub and verifies the pinned SHA-256 digest. Subsequent calls can reuse the verified file offline while it remains cached.
+
+Use `try await EkzaRoomLocation.load(from: url, sha256: digest, cacheDirectory: cache)` for your own HTTPS room. Supply a trusted lowercase SHA-256 hex digest and a direct URL without redirects. For a local file, use `try await EkzaRoomLocation.load(from: fileURL)`.
+
 For custom sets, pass the bytes of [Orbit.json](Examples/Orbit.json) to `try EkzaRoomLocation.decode(data)`, then use the resulting `room.set`. Rooms use metres and radians with the performer at the origin and the camera on the positive Z side. The decoder accepts up to 200 static objects and 256 KiB of JSON. It rejects executable experiences, external resources and unsupported fields.
 
 ## Fetch a model
@@ -123,6 +128,8 @@ func firstModel() async throws -> Data? {
     return try await catalog.model(for: avatar)
 }
 ```
+
+Use `try await catalog.thumbnail(for: avatar)` to verify and load its preview. If you already have a trusted model URL, size and digest, use `try await AvatarAssetLoader().withModelFile(from: url, bytes: size, sha256: digest) { file in ... }` to avoid reading a full model into memory. Copy the file to your app's storage inside the closure. The SDK removes the temporary file when the closure returns or throws.
 
 Only explicit network calls contact the public Ekza registry. The catalog uses an Ed25519 signature and each model is checked against its expected size and SHA-256 digest. The caller owns storage. For an offline catalog, save `AvatarCatalog.signedData()` using `try await`, then load it through `try AvatarCatalog(signed: data)`. Retain the highest accepted revision to avoid rolling back to an older signed list.
 

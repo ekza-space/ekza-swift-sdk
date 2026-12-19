@@ -55,33 +55,29 @@ public struct AvatarCatalog: Sendable {
     }
 
     /// Load a signed envelope for offline storage or further filtering.
-    public static func signedData(from url: URL = registry.appendingPathComponent("v1/mirror/free/catalog.json")) async throws -> Data {
-        try await download(url, limit: limit)
+    public static func signedData(from url: URL = registry.appendingPathComponent("v1/mirror/free/catalog.json"),
+                                  developmentOrigin: URL? = nil) async throws -> Data {
+        let loader = AvatarAssetLoader(developmentOrigin: developmentOrigin)
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        let (data, response) = try await loader.read(request, limit: limit)
+        guard response.statusCode == 200 else { throw Invalid.response }
+        return data
     }
 
     public static let registry = URL(string: "https://registry.ekza.io")!
 
-    /// Fetch a verified USDZ. No camera, account or app-specific configuration is needed.
     public func model(for avatar: Avatar) async throws -> Data {
         guard avatars.contains(avatar) else { throw Invalid.contents }
-        let data = try await Self.download(Self.registry.appendingPathComponent(avatar.modelPath),
-                                           limit: Int(avatar.bytes))
-        guard data.count == avatar.bytes, AvatarAssetIntegrity.sha256(of: data) == avatar.sha256
-        else { throw Invalid.integrity }
-        return data
+        return try await AvatarAssetLoader().withModelFile(
+            from: Self.registry.appendingPathComponent(avatar.modelPath),
+            bytes: avatar.bytes, sha256: avatar.sha256
+        ) { try Data(contentsOf: $0) }
     }
 
-    private static func download(_ url: URL, limit: Int) async throws -> Data {
-        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
-        let (bytes, response) = try await URLSession.shared.bytes(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200,
-              response.url == url, response.expectedContentLength <= limit else { throw Invalid.response }
-        var data = Data()
-        data.reserveCapacity(max(0, Int(response.expectedContentLength)))
-        for try await byte in bytes {
-            guard data.count < limit else { throw Invalid.response }
-            data.append(byte)
-        }
-        return data
+    public func thumbnail(for avatar: Avatar) async throws -> Data {
+        guard avatars.contains(avatar) else { throw Invalid.contents }
+        return try await AvatarAssetLoader().thumbnail(
+            from: Self.registry.appendingPathComponent(avatar.thumbnailPath), sha256: avatar.thumbnailSHA256
+        )
     }
 }

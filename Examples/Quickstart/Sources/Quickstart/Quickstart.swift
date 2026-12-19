@@ -28,10 +28,10 @@ struct Quickstart {
         let room: MirrorSet
         if let index = CommandLine.arguments.firstIndex(of: "--room") {
             guard CommandLine.arguments.indices.contains(index + 1) else { throw EkzaRoomLocation.Failure.invalid }
-            let file = try FileHandle(forReadingFrom: URL(fileURLWithPath: CommandLine.arguments[index + 1]))
-            defer { try? file.close() }
-            let data = try file.read(upToCount: EkzaRoomLocation.maximumBytes + 1) ?? Data()
-            room = try EkzaRoomLocation.decode(data).set
+            let file = URL(fileURLWithPath: CommandLine.arguments[index + 1])
+            room = try await EkzaRoomLocation.load(from: file).set
+        } else if CommandLine.arguments.contains("--orbit") {
+            room = try await EkzaRoomLocation.orbit().set
         } else {
             room = MirrorLocation.forest.set
         }
@@ -41,6 +41,8 @@ struct Quickstart {
         guard CommandLine.arguments.contains("--download") else { return }
         let catalog = try await AvatarCatalog.fetch()
         guard let avatar = catalog.avatars.first else { throw Failure.emptyCatalog }
+        let preview = try await catalog.thumbnail(for: avatar)
+        print("Verified \(avatar.name) preview (\(preview.count) bytes)")
         let data = try await catalog.model(for: avatar)
         print("Verified \(avatar.name) USDZ (\(data.count) bytes)")
     }
