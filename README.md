@@ -118,9 +118,9 @@ For custom sets, pass the bytes of [Orbit.json](Examples/Orbit.json) to `try Ekz
 
 ## Community avatars
 
-[![EYEWizard by Polygonal-Mind in the Ekza integration gallery](Documentation/gallery.png)](Documentation/Gallery.md)
+[![EYEWizard by Polygonal-Mind in the Ekza integration gallery](Documentation/gallery.png)](https://hub.ekza.io/library/integrations/)
 
-[Browse the gallery](Documentation/Gallery.md) · [Browse all credits and source links](Documentation/CREDITS.csv) · [View the snapshot](Sources/EkzaAvatars/Resources/community.json)
+[Interactive gallery](https://hub.ekza.io/library/integrations/) · [GitHub Pages](https://ekza-space.github.io/ekza-swift-sdk/) · [Project list](Documentation/Gallery.md) · [Browse all credits and source links](Documentation/CREDITS.csv) · [View the snapshot](Sources/EkzaAvatars/Resources/community.json)
 
 The package includes a metadata snapshot of 459 CC0 avatars from [Open Source Avatars](https://www.opensourceavatars.com/). Browse it offline without signing in. The SDK downloads the selected preview or USDZ from the Ekza IPFS gateway or Registry and checks its SHA-256 digest. Model downloads also require an exact byte count.
 

@@ -1,6 +1,6 @@
 # Ekza avatar gallery
 
-[Download the interactive gallery](https://github.com/ekza-space/ekza-swift-sdk/releases/download/0.3.0/Ekza-Gallery-0.3.0.html) · [Swift example](../README.md#community-avatars) · [Creator credits](CREDITS.csv)
+[Open on Ekza Hub](https://hub.ekza.io/library/integrations/) · [Open on GitHub Pages](https://ekza-space.github.io/ekza-swift-sdk/) · [Download HTML](https://github.com/ekza-space/ekza-swift-sdk/releases/download/0.3.0/Ekza-Gallery-0.3.0.html) · [Swift example](../README.md#community-avatars) · [Creator credits](CREDITS.csv)
 
 Open the downloaded HTML file in a browser to search by creator, filter by project or copy Swift code. Select a character below to open its 3D view in Ekza Hub. All 459 CC0 models passed the Mirror iOS loader check. The selection in the app depends on the installed version.
 
