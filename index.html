@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ekza · Avatar integrations</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./catalog.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+<a class="home" href="https://hub.ekza.io/library/"><b>e</b> ekza <span>/</span> <span data-ui="library"></span></a>
+<select id="lang" aria-label="Language / 语言 / Язык"><option value="en">EN</option><option value="zh">中文</option><option value="ru">РУ</option></select>
+<a class="github" href="https://github.com/ekza-space/ekza-swift-sdk">Swift SDK ↗</a>
+</header>
+<main>
+<section id="hero">
+<div class="stage">
+<div class="orbit"></div>
+<a id="figure" href="#"><img id="portrait" alt=""></a>
+<div class="stage-label">EKZA <span> / </span> USDZ</div>
+<div class="pager"><button id="prev">←</button><span id="index"></span><button id="next">→</button></div>
+</div>
+<div class="info">
+<div class="eyebrow" data-ui="title"></div>
+<h1 id="name"></h1>
+<div class="meta"><strong id="author"></strong> · <span id="collection"></span> · CC0</div>
+<dl>
+<div><dt>Swift SDK</dt><dd><a id="size"></a></dd></div>
+<div><dt>Ekza Mirror</dt><dd data-ui="tested"></dd></div>
+<div id="game"><dt>OMOBA</dt><dd id="status"></dd></div>
+</dl>
+<div class="actions"><a id="preview" class="cta" data-ui="preview"></a><button id="sample" data-ui="code" aria-expanded="false" aria-controls="snippet"></button></div>
+<div id="snippet" hidden><pre><code></code></pre><button id="copy" data-ui="copy"></button></div>
+</div>
+</section>
+<section id="browse">
+<div class="headline"><h2 data-ui="browse"></h2><input type="search" id="find" autocomplete="off"></div>
+<nav><button data-filter="all"><span data-ui="all"></span> <b></b></button><button data-filter="mirror">Ekza Mirror <b></b></button><button data-filter="omoba">OMOBA <b></b></button></nav>
+<p id="legend"></p>
+<div id="cards"></div><p role="status" id="empty" data-ui="empty" hidden></p>
+<button id="more" data-ui="more" hidden></button>
+</section>
+<footer><span>EkzaAvatars · 0.3.0</span><a href="https://github.com/ekza-space/ekza-swift-sdk/releases/tag/0.3.0" data-ui="pack"></a><a href="https://www.opensourceavatars.com/">Open Source Avatars ↗</a></footer>
+</main>
+</body>
+</html>
