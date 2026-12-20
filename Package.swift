@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "EkzaSpace", targets: ["EkzaSpace"])
     ],
     targets: [
-        .target(name: "EkzaAvatars"),
+        .target(name: "EkzaAvatars", resources: [.process("Resources")]),
         .target(name: "EkzaMotion"),
         .target(name: "EkzaSpace"),
         .testTarget(name: "EkzaAvatarsTests", dependencies: ["EkzaAvatars"]),

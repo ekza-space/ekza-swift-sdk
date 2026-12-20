@@ -6,4 +6,7 @@ revision 6478cb617ed5b56789efe7d1da393b150e1007d0. The original project
 retains its development history. The SDK adds independent package products,
 a motion driver, signed catalog access and a standalone example.
 
-No downloaded avatar files are included in this distribution.
+The community snapshot references Open Source Avatars, licensed CC0.
+See Documentation/CREDITS.csv for authors, source links and SHA-256 digests.
+The gallery image shows CC0 avatars by Polygonal-Mind. Model files are
+downloaded on demand and retain their own licenses.

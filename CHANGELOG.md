@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 · 2026-12-20
+
+- Added the offline community catalog with creator credits and source digests for 459 avatars.
+- Added Mirror and OMOBA project filters, verified preview and USDZ downloads, and local file verification.
+- Added a visual catalog and an avatar selection example to Quickstart.
+
 ## 0.2.0 · 2026-12-19
 
 - Added verified model downloads to temporary files, thumbnail verification and bounded catalog reads in EkzaAvatars.

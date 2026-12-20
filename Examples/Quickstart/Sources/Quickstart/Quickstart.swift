@@ -38,6 +38,20 @@ struct Quickstart {
         let mesh = LocationGeometry(room)
         print("Room: \(room.parts.count) parts, \(mesh.indices.count / 3) triangles")
 
+        let community = try CommunityCatalog()
+        let games = community.avatars(in: .omoba)
+        print("\(community.avatars.count) community avatars · \(games.count) with OMOBA support")
+        if let flag = CommandLine.arguments.firstIndex(of: "--avatar") {
+            guard CommandLine.arguments.indices.contains(flag + 1),
+                  let entry = community.avatars.first(where: { $0.id == CommandLine.arguments[flag + 1] })
+            else { throw Failure.emptyCatalog }
+            let preview = try await community.thumbnail(for: entry)
+            print("\(entry.name) by \(entry.author) · \(entry.license) · \(preview.count) preview bytes")
+            try await community.withModelFile(for: entry) { _ in
+                print("Verified \(entry.bytes) USDZ bytes · \(entry.sha256)")
+            }
+            return
+        }
         guard CommandLine.arguments.contains("--download") else { return }
         let catalog = try await AvatarCatalog.fetch()
         guard let avatar = catalog.avatars.first else { throw Failure.emptyCatalog }

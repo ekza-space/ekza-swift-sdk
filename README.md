@@ -6,7 +6,7 @@ Animate a rigged character from an ARKit body pose, build a 3D set, or download 
 | --- | --- | --- |
 | `EkzaMotion` | [Drive an avatar](#drive-an-avatar) | Pose smoothing, joint mapping, limb proportions, foot stabilization and performer selection |
 | `EkzaSpace` | [Build a set](#build-a-set) | Forest, city and loft geometry, static room import and RealityKit meshes |
-| `EkzaAvatars` | [Fetch a model](#fetch-a-model) | A signed public catalog, USDZ download and SHA-256 verification |
+| `EkzaAvatars` | [Browse community avatars](#community-avatars) | 459 credited models, project support, signed Registry access and verified USDZ downloads |
 
 Swift 5.9 or later · iOS 17+ · macOS 14+ · No third-party dependencies
 
@@ -18,11 +18,11 @@ In Xcode, choose **File → Add Package Dependencies** and paste the repository 
 https://github.com/ekza-space/ekza-swift-sdk.git
 ```
 
-Select **Exact Version** and enter `0.2.0`. Add the products you need to your app target. For a Swift package, add the following entries to your existing `Package.swift`.
+Select **Exact Version** and enter `0.3.0`. Add the products you need to your app target. For a Swift package, add the following entries to your existing `Package.swift`.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ekza-space/ekza-swift-sdk.git", exact: "0.2.0")
+    .package(url: "https://github.com/ekza-space/ekza-swift-sdk.git", exact: "0.3.0")
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -116,7 +116,46 @@ Use `try await EkzaRoomLocation.load(from: url, sha256: digest, cacheDirectory: 
 
 For custom sets, pass the bytes of [Orbit.json](Examples/Orbit.json) to `try EkzaRoomLocation.decode(data)`, then use the resulting `room.set`. Rooms use metres and radians with the performer at the origin and the camera on the positive Z side. The decoder accepts up to 200 static objects and 256 KiB of JSON. It rejects executable experiences, external resources and unsupported fields.
 
+## Community avatars
+
+[![EYEWizard by Polygonal-Mind in the Ekza integration gallery](Documentation/gallery.png)](Documentation/Gallery.md)
+
+[Browse the gallery](Documentation/Gallery.md) · [Browse all credits and source links](Documentation/CREDITS.csv) · [View the snapshot](Sources/EkzaAvatars/Resources/community.json)
+
+The package includes a metadata snapshot of 459 CC0 avatars from [Open Source Avatars](https://www.opensourceavatars.com/). Browse it offline without signing in. The SDK downloads the selected preview or USDZ from the Ekza IPFS gateway or Registry and checks its SHA-256 digest. Model downloads also require an exact byte count.
+
+| Project | Evidence in this release |
+| --- | --- |
+| Ekza Mirror | All 459 iOS renditions passed a 91-joint loader check. Availability in the app depends on its version. |
+| OMOBA | 15 matching source avatars in client assets and one [Studio approval for EYEWizard](https://registry.ekza.io/v2/avatars?project=omoba). The game uses separate renditions. |
+
+```swift
+import EkzaAvatars
+import Foundation
+
+func wizard() async throws -> Data? {
+    let catalog = try CommunityCatalog()
+    let supported = catalog.avatars(in: .omoba)
+    guard let avatar = supported.first(where: { $0.integration(in: .omoba) == .approved })
+    else { return nil }
+    print(avatar.name, avatar.author, avatar.license)
+    return try await catalog.withModelFile(for: avatar) { url in
+        try Data(contentsOf: url)
+    }
+}
+```
+
+Use the stable avatar ID for selection. Some display names repeat. Call `try await catalog.thumbnail(for: avatar)` for its verified preview. For offline reuse, copy the USDZ inside the callback to a directory with the filename `<sha256>.usdz`. Pass that directory to `withModelFile(for:in:use:)` on the next launch to verify and read the local copy.
+
+Try the example on macOS from the repository root.
+
+```sh
+swift run --package-path Examples/Quickstart Quickstart --avatar 7fae2311-cd77-43cb-a925-7558375cdc10
+```
+
 ## Fetch a model
+
+The signed Registry feed is independent of the community snapshot. Use this API for the publisher’s current signed selection.
 
 ```swift
 import EkzaAvatars
@@ -131,7 +170,7 @@ func firstModel() async throws -> Data? {
 
 Use `try await catalog.thumbnail(for: avatar)` to verify and load its preview. If you already have a trusted model URL, size and digest, use `try await AvatarAssetLoader().withModelFile(from: url, bytes: size, sha256: digest) { file in ... }` to avoid reading a full model into memory. Copy the file to your app's storage inside the closure. The SDK removes the temporary file when the closure returns or throws.
 
-Only explicit network calls contact the public Ekza registry. The catalog uses an Ed25519 signature and each model is checked against its expected size and SHA-256 digest. The caller owns storage. For an offline catalog, save `AvatarCatalog.signedData()` using `try await`, then load it through `try AvatarCatalog(signed: data)`. Retain the highest accepted revision to avoid rolling back to an older signed list.
+This Registry feed uses an Ed25519 signature and each model is checked against its expected size and SHA-256 digest. The caller owns storage. For an offline catalog, save `AvatarCatalog.signedData()` using `try await`, then load it through `try AvatarCatalog(signed: data)`. Retain the highest accepted revision to avoid rolling back to an older signed list.
 
 ## Develop
 
