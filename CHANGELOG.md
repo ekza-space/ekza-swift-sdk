@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 · 2026-12-24
+
+- Updated the community catalog, gallery and creator credits to 386 reviewed avatars.
+- Removed 73 retired entries from project selection. Apps persisting an avatar ID should verify that the ID still appears in the catalog before showing it.
+
 ## 0.3.0 · 2026-12-20
 
 - Added the offline community catalog with creator credits and source digests for 459 avatars.

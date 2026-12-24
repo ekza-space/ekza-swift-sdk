@@ -6,7 +6,7 @@ Animate a rigged character from an ARKit body pose, build a 3D set, or download 
 | --- | --- | --- |
 | `EkzaMotion` | [Drive an avatar](#drive-an-avatar) | Pose smoothing, joint mapping, limb proportions, foot stabilization and performer selection |
 | `EkzaSpace` | [Build a set](#build-a-set) | Forest, city and loft geometry, static room import and RealityKit meshes |
-| `EkzaAvatars` | [Browse community avatars](#community-avatars) | 459 credited models, project support, signed Registry access and verified USDZ downloads |
+| `EkzaAvatars` | [Browse community avatars](#community-avatars) | 386 credited models, project support, signed Registry access and verified USDZ downloads |
 
 Swift 5.9 or later · iOS 17+ · macOS 14+ · No third-party dependencies
 
@@ -18,11 +18,11 @@ In Xcode, choose **File → Add Package Dependencies** and paste the repository 
 https://github.com/ekza-space/ekza-swift-sdk.git
 ```
 
-Select **Exact Version** and enter `0.3.0`. Add the products you need to your app target. For a Swift package, add the following entries to your existing `Package.swift`.
+Select **Exact Version** and enter `0.3.1`. Add the products you need to your app target. For a Swift package, add the following entries to your existing `Package.swift`.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ekza-space/ekza-swift-sdk.git", exact: "0.3.0")
+    .package(url: "https://github.com/ekza-space/ekza-swift-sdk.git", exact: "0.3.1")
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -122,12 +122,12 @@ For custom sets, pass the bytes of [Orbit.json](Examples/Orbit.json) to `try Ekz
 
 [Interactive gallery](https://hub.ekza.io/library/integrations/) · [GitHub Pages](https://ekza-space.github.io/ekza-swift-sdk/) · [Project list](Documentation/Gallery.md) · [Browse all credits and source links](Documentation/CREDITS.csv) · [View the snapshot](Sources/EkzaAvatars/Resources/community.json)
 
-The package includes a metadata snapshot of 459 CC0 avatars from [Open Source Avatars](https://www.opensourceavatars.com/). Browse it offline without signing in. The SDK downloads the selected preview or USDZ from the Ekza IPFS gateway or Registry and checks its SHA-256 digest. Model downloads also require an exact byte count.
+The package includes a metadata snapshot of 386 CC0 avatars from [Open Source Avatars](https://www.opensourceavatars.com/). Browse it offline without signing in. The SDK downloads the selected preview or USDZ from the Ekza IPFS gateway or Registry and checks its SHA-256 digest. Model downloads also require an exact byte count.
 
 | Project | Evidence in this release |
 | --- | --- |
-| Ekza Mirror | All 459 iOS renditions passed a 91-joint loader check. Availability in the app depends on its version. |
-| OMOBA | 15 matching source avatars in client assets and one [Studio approval for EYEWizard](https://registry.ekza.io/v2/avatars?project=omoba). The game uses separate renditions. |
+| Ekza Mirror | All 386 iOS renditions passed a 91-joint loader check. Availability in the app depends on its version. |
+| OMOBA | 14 matching source avatars in client assets and one [Studio approval for EYEWizard](https://registry.ekza.io/v2/avatars?project=omoba). The game uses separate renditions. |
 
 ```swift
 import EkzaAvatars

@@ -5,16 +5,17 @@ import XCTest
 final class CommunityCatalogTests: XCTestCase {
     func testGalleryAndProjectEvidence() throws {
         let catalog = try CommunityCatalog()
-        XCTAssertEqual(catalog.avatars.count, 459)
-        XCTAssertEqual(catalog.avatars(in: .mirror).count, 459)
-        XCTAssertEqual(catalog.avatars(in: .omoba).count, 16)
-        XCTAssertEqual(catalog.avatars.filter { $0.integration(in: .omoba) == .bundled }.count, 15)
+        XCTAssertEqual(catalog.avatars.count, 386)
+        XCTAssertEqual(catalog.avatars(in: .mirror).count, 386)
+        XCTAssertEqual(catalog.avatars(in: .omoba).count, 15)
+        XCTAssertEqual(catalog.avatars.filter { $0.integration(in: .omoba) == .bundled }.count, 14)
+        XCTAssertFalse(catalog.avatars.contains { ["Devil", "LilRam", "YetiDude", "DreamEater"].contains($0.name) })
         let wizard = try XCTUnwrap(catalog.avatars.first { $0.name == "EYEWizard" })
         XCTAssertEqual(wizard.integration(in: .omoba), .approved)
         XCTAssertEqual(wizard.author, "Polygonal-Mind")
         XCTAssertTrue(catalog.avatars.allSatisfy { !$0.author.isEmpty })
-        XCTAssertEqual(catalog.avatars.filter { $0.modelURL.host == "ekza.mypinata.cloud" }.count, 355)
-        XCTAssertEqual(Set(catalog.avatars.map(\.sourceSHA256)).count, 459)
+        XCTAssertEqual(catalog.avatars.filter { $0.modelURL.host == "ekza.mypinata.cloud" }.count, 298)
+        XCTAssertEqual(Set(catalog.avatars.map(\.sourceSHA256)).count, 386)
     }
 
     func testRejectsUnreviewedOrAlteredLocalFile() async throws {
