@@ -19,7 +19,7 @@ const words = {
   next: ['Next avatar','下一个虚拟形象','Следующий аватар'],
   allLegend: ['Select an avatar to see its creator, projects and Swift code.','选择形象即可查看创作者、项目和 Swift 代码。','Выберите аватара, чтобы увидеть автора, проекты и пример кода.'],
   mirrorLegend: ['Tested with the Mirror loader on iOS. Availability depends on the app version.','已在 iOS 上通过 Mirror 加载测试。实际可用性取决于应用版本。','Модели прошли проверку загрузки в Mirror на iOS. Состав каталога зависит от версии приложения.'],
-  omobaLegend: ['15 in the game client · 1 approved in Studio. OMOBA uses a separate game model.','客户端内置 15 个，Studio 已批准 1 个。OMOBA 使用独立的游戏模型。','15 в клиенте игры и 1 одобрен в Studio. OMOBA использует отдельные игровые модели.']
+  omobaLegend: ['14 in the game client · 1 approved in Studio. OMOBA uses a separate game model.','客户端内置 14 个，Studio 已批准 1 个。OMOBA 使用独立的游戏模型。','14 в клиенте игры и 1 одобрен в Studio. OMOBA использует отдельные игровые модели.']
 }
 const $ = id => document.getElementById(id)
 const langs = ['en','zh','ru']
